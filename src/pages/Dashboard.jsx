@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useDB } from "../store/DBContext.jsx";
+import { useDB } from "../store/useDB.js";
 import { brl, sumMonth, ymNow } from "../store/db";
 
 export default function Dashboard() {

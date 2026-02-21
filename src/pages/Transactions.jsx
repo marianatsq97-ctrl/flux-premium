@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useDB } from "../store/DBContext.jsx";
+import { useDB } from "../store/useDB.js";
 import { addTx, delTx, brl, todayISO, ymNow, filterByMonth, cloneDB } from "../store/db";
 
 export default function Transactions() {

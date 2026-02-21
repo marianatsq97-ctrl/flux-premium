@@ -1,18 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { loadDB, saveDB } from "./db";
+import { useContext } from "react";
+import { DBContext } from "./db-context.js";
 
 export function useDB() {
-  const [db, setDB] = useState(() => loadDB());
-
-  useEffect(() => {
-    saveDB(db);
-  }, [db]);
-
-  const api = useMemo(() => ({
-    db,
-    setDB,
-    reset: () => setDB(loadDB()),
-  }), [db]);
-
-  return api;
+  const ctx = useContext(DBContext);
+  if (!ctx) throw new Error("useDB must be used inside DBProvider");
+  return ctx;
 }

@@ -24,7 +24,7 @@ export function normalizeDate(v) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
 
   // dd/mm/yyyy ou dd-mm-yyyy
-  const m = s.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})$/);
+  const m = s.match(/^(\d{2})[/-](\d{2})[/-](\d{4})$/);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
 
   // excel serial (às vezes vem número)

@@ -1,7 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { loadDB, saveDB } from "./db";
-
-const DBContext = createContext(null);
+import { DBContext } from "./db-context.js";
 
 export function DBProvider({ children }) {
   const [db, setDB] = useState(() => loadDB());
@@ -11,10 +10,4 @@ export function DBProvider({ children }) {
   }, [db]);
 
   return <DBContext.Provider value={{ db, setDB }}>{children}</DBContext.Provider>;
-}
-
-export function useDB() {
-  const ctx = useContext(DBContext);
-  if (!ctx) throw new Error("useDB must be used inside DBProvider");
-  return ctx;
 }
