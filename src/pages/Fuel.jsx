@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDB } from "../store/DBContext.jsx";
+import { useDB } from "../store/useDB.js";
 import { addFuelLog, delFuelLog, brl, todayISO, cloneDB } from "../store/db";
 
 export default function Fuel() {

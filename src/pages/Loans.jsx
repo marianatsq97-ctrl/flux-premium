@@ -1,4 +1,4 @@
-import { useDB } from "../store/DBContext.jsx";
+import { useDB } from "../store/useDB.js";
 import { brl } from "../store/db";
 
 export default function Loans() {

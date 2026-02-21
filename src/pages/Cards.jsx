@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useDB } from "../store/DBContext.jsx";
+import { useDB } from "../store/useDB.js";
 import {
   addCardPurchase,
   brl,
@@ -80,13 +80,17 @@ export default function Cards() {
   async function onFile(file) {
     if (!file) return;
 
-    let rows = [];
-    if (file.name.toLowerCase().endsWith(".csv")) {
-      rows = await parseCSV(file);
-    } else {
-      rows = await parseExcel(file);
+    try {
+      let rows = [];
+      if (file.name.toLowerCase().endsWith(".csv")) {
+        rows = await parseCSV(file);
+      } else {
+        rows = await parseExcel(file);
+      }
+      await importRows(rows);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Falha ao importar arquivo.");
     }
-    await importRows(rows);
   }
 
   async function importRows(rows) {

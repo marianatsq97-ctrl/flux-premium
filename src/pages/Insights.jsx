@@ -1,7 +1,3 @@
-import { useMemo } from "react";
-import { useDB } from "../store/DBContext.jsx";
-import { brl, groupExpensesByCategory, sumMonth, ymNow } from "../store/db";
-
 export default function Insights() {
   return (
     <div style={{
